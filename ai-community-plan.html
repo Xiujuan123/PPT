@@ -90,7 +90,7 @@ ul.pts.one{grid-template-columns:1fr}
 .mem:hover{transform:translateY(-3px);background:var(--panel2)}
 .mem .top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
 .mem .av{width:54px;height:54px;position:relative;flex:none}
-.mem .av .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--col) 25%,#fff);border:2px solid var(--col)}
+.mem .av .face{display:grid;place-items:center;font-size:28px;line-height:1;width:100%;height:100%;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--col) 25%,#fff);border:2px solid var(--col)}
 .mem .av svg{display:block;width:100%;height:100%}
 .mem .av .bdg{position:absolute;right:-5px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid var(--col);display:grid;place-items:center;font-size:12px;line-height:1}
 .mem h3{font-size:15px}
@@ -272,54 +272,11 @@ document.querySelectorAll('.zh').forEach(z=>{
   e.remove();
 });
 // arrows move through the 4 main steps; inside step 3 the modules are opened by clicking them
-// cartoon avatars: face + hair + accessory (from each person's description) + a small role badge
-const HAIR={
-  short:c=>`<path d="M16 34C14 14 50 14 48 34C44 24 38 22 32 22C26 22 20 24 16 34Z" fill="${c}"/>`,
-  // girls: long back hair (drawn behind) + front fringe (drawn on top)
-  longBack:c=>`<rect x="12" y="22" width="40" height="36" rx="15" fill="${c}"/>`,
-  wavyBack:c=>`<rect x="12" y="22" width="40" height="30" rx="15" fill="${c}"/><g fill="${c}"><circle cx="16" cy="53" r="6"/><circle cx="25" cy="57" r="6"/><circle cx="39" cy="57" r="6"/><circle cx="48" cy="53" r="6"/></g>`,
-  tailBack:c=>`<rect x="14" y="24" width="36" height="26" rx="13" fill="${c}"/><path d="M44 20C60 20 62 44 54 60C52 48 49 38 44 32Z" fill="${c}"/>`,
-  sideBang:c=>`<path d="M15 35C12 12 52 12 49 35C44 27 38 21 29 21C23 21 18 27 15 35Z" fill="${c}"/>`,
-  fullBang:c=>`<path d="M15 34C13 11 51 11 49 34C48 28 46 26 42 26L22 26C18 26 16 28 15 34Z" fill="${c}"/>`,
-  centerPart:c=>`<path d="M15 36C12 12 52 12 49 36C46 28 39 21 32 20C25 21 18 28 15 36Z" fill="${c}"/>`
-};
-const GLASSES='<g fill="none" stroke="#334155" stroke-width="1.6"><circle cx="26" cy="35" r="4.8"/><circle cx="38" cy="35" r="4.8"/><path d="M30.8 35H33.2"/></g>';
-const HEADSET='<path d="M15 35C15 12 49 12 49 35" fill="none" stroke="#334155" stroke-width="2.4"/><rect x="11" y="32" width="5" height="10" rx="2.2" fill="#334155"/><path d="M14 42Q17 49 27 47" fill="none" stroke="#334155" stroke-width="1.8"/><circle cx="27.5" cy="47" r="1.8" fill="#334155"/>';
-const ACC={
-  bow:c=>`<g fill="${c}"><path d="M26 21L16 16L16 26Z"/><path d="M27 21L37 16L37 26Z"/><circle cx="26.5" cy="21" r="2.6"/></g>`,
-  star:c=>`<path d="M43 19l1.9 3.9 4.3.6-3.1 3 .8 4.3-3.9-2-3.9 2 .8-4.3-3.1-3 4.3-.6z" fill="${c}"/>`,
-  flower:c=>`<g transform="translate(18 20)"><g fill="${c}"><circle cx="0" cy="-3.4" r="3"/><circle cx="3.4" cy="0" r="3"/><circle cx="0" cy="3.4" r="3"/><circle cx="-3.4" cy="0" r="3"/></g><circle r="2.2" fill="#fde047"/></g>`,
-  band:c=>`<path d="M16 28C17 12 47 12 48 28" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`
-};
-function avatar(o){
-  const girl=!!o.back, front=HAIR[o.front](o.hc);
-  const eyes=girl
-    ?`<ellipse cx="26" cy="36" rx="2.6" ry="3.1" fill="#1e293b"/><ellipse cx="38" cy="36" rx="2.6" ry="3.1" fill="#1e293b"/><circle cx="27" cy="34.8" r="1" fill="#fff"/><circle cx="39" cy="34.8" r="1" fill="#fff"/><path d="M22.6 33.2L21 31.6M41.4 33.2L43 31.6" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round"/>`
-    :`<circle cx="26" cy="35" r="1.9" fill="#1e293b"/><circle cx="38" cy="35" r="1.9" fill="#1e293b"/>`;
-  const mouth=girl
-    ?`<path d="M28.5 42Q32 45.5 35.5 42" fill="#fb7185" stroke="#e11d48" stroke-width="1.2" stroke-linecap="round"/>`
-    :`<path d="M27 41Q32 46 37 41" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>`;
-  return `<div class="face"><svg viewBox="0 0 64 64">${girl?HAIR[o.back](o.hc):''}
-  <path d="M8 64C8 50 20 47 32 47C44 47 56 50 56 64Z" fill="${o.shirt}"/>
-  <rect x="28" y="42" width="8" height="8" rx="3" fill="#f6cfae"/>
-  <ellipse cx="32" cy="34" rx="14" ry="15" fill="#ffe3cc"/>
-  ${front}${eyes}
-  <circle cx="21.5" cy="41" r="3" fill="#fda4af" opacity="${girl?.65:.5}"/><circle cx="42.5" cy="41" r="3" fill="#fda4af" opacity="${girl?.65:.5}"/>
-  ${mouth}${o.headset?HEADSET:''}${o.acc?ACC[o.acc[0]](o.acc[1]):''}</svg></div><span class="bdg">${o.badge}</span>`;
-}
-const PEOPLE={
-  'Dan Qiao':{front:'short',hc:'#334155',shirt:'#0ea5e9',badge:'⚙️'},
-  'Phil Yu':{front:'short',hc:'#1e293b',shirt:'#0ea5e9',glasses:1,badge:'🏗️'},
-  'Vera Ruan':{back:'wavyBack',front:'centerPart',hc:'#7c2d12',shirt:'#38bdf8',acc:['bow','#ef4444'],badge:'💡'},
-  'Yejun Zhu':{back:'longBack',front:'fullBang',hc:'#0f172a',shirt:'#0284c7',acc:['star','#fbbf24'],badge:'🤖'},
-  'Olivia Zhang':{back:'wavyBack',front:'sideBang',hc:'#b45309',shirt:'#f59e0b',headset:1,badge:'🔗'},
-  'Ticha Zhao':{back:'tailBack',front:'sideBang',hc:'#5b21b6',shirt:'#8b5cf6',acc:['bow','#f472b6'],badge:'🚀'},
-  'Wen Zhang':{back:'longBack',front:'centerPart',hc:'#451a03',shirt:'#10b981',glasses:1,acc:['flower','#fb7185'],badge:'📊'},
-  'Xiujuan Liu':{back:'longBack',front:'sideBang',hc:'#1e293b',shirt:'#34d399',acc:['band','#f472b6'],badge:'🧭'}
-};
+// each member's avatar frame shows an icon for their strength
+const ICON={'Dan Qiao':'⚙️','Phil Yu':'🏗️','Vera Ruan':'💡','Yejun Zhu':'🤖','Olivia Zhang':'🔗','Ticha Zhao':'🚀','Wen Zhang':'📊','Xiujuan Liu':'🧭'};
 document.querySelectorAll('.mem').forEach(m=>{
-  const n=m.querySelector('h3').textContent.trim(),o=PEOPLE[n];
-  if(o)m.querySelector('.av').innerHTML=avatar(o);
+  const n=m.querySelector('h3').textContent.trim();
+  if(ICON[n])m.querySelector('.av').innerHTML='<div class="face">'+ICON[n]+'</div>';
 });
 const blocks=[...document.querySelectorAll('.block')];
 let cur=0;
