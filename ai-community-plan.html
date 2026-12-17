@@ -85,7 +85,7 @@ ul.pts.one{grid-template-columns:1fr}
 .dots{display:flex;gap:6px}.dots span{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}.dots span.on{background:var(--a);transform:scale(1.25)}
 .stepname{font-size:13px;color:var(--mute);min-width:150px;text-align:center}
 /* team */
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}
 .mem{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--col);border-radius:12px;padding:14px;cursor:pointer;transition:.2s;box-shadow:0 2px 10px #3b5b8a18}
 .mem:hover{transform:translateY(-3px);background:var(--panel2)}
 .mem .top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
@@ -123,26 +123,20 @@ ul.pts.one{grid-template-columns:1fr}
   <div class="team">
     <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">D</div><div><h3>Dan Qiao</h3><div class="tag">Process Automation Builder</div></div></div><p class="zh">AA · 流程设计 · Excel VBA 自动化</p><p class="en">AA · Process design · Excel VBA automation</p>
       <div class="case"><p class="zh">用 Claude Code 编写 VBA，借助 Excel Macro 自动生成并整理月结报表。</p><p class="en">Writes VBA with Claude Code; uses Excel macros to generate and tidy month-end reports.</p></div></div>
-    <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">P</div><div><h3>Phil Yu</h3><div class="tag">AI Solution Architect</div></div></div><p class="zh">技术方案评估 · 系统集成 · 知识分享</p><p class="en">Solution evaluation · System integration · Knowledge sharing</p>
-      <div class="case"><p class="zh">具备编程背景，熟悉自动化技术方案与工具选型，关注跨系统及端到端工作流。</p><p class="en">Programming background; experienced in automation solutions and tool selection, with focus on cross-system, end-to-end workflows.</p></div></div>
-    <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">V</div><div><h3>Vera Ruan</h3><div class="tag">AI Innovation Explorer</div></div></div><p class="zh">AI 工具探索 · Python / VBA 自动化</p><p class="en">AI tool exploration · Python / VBA automation</p>
+    <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">P</div><div><h3>Phil Yu</h3><div class="tag">AI Solution Architect</div></div></div><p class="zh">I2C · 技术方案评估 · 系统集成 · 知识分享</p><p class="en">I2C · Solution evaluation · System integration · Knowledge sharing</p>
+      <div class="case"><p class="zh">具备编程背景，熟悉自动化技术方案与工具选型，关注构建智能 Agent，实现自动化工作流。</p><p class="en">Programming background; experienced in automation solutions and tool selection, with focus on building intelligent agents to automate workflows.</p></div></div>
+    <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">V</div><div><h3>Vera Ruan</h3><div class="tag">AI Innovation Explorer</div></div></div><p class="zh">Tax · AI 工具探索 · Python / VBA 自动化</p><p class="en">Tax · AI tool exploration · Python / VBA automation</p>
       <div class="case"><p class="zh">探索 My GPT、ChatGPT、豆包、Claude Code；用 Python/VBA 开发自动登录、数据录入、多文件合并工具。</p><p class="en">Explores My GPT, ChatGPT, Doubao and Claude Code; builds auto-login, data-entry and multi-file merge tools in Python/VBA.</p></div></div>
-    <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">Y</div><div><h3>Yejun Zhu</h3><div class="tag">SAP Automation Specialist</div></div></div><p class="zh">SAP 自动化 · 数据提取 · 流程优化</p><p class="en">SAP automation · Data extraction · Process optimization</p>
+    <div class="mem" style="--col:var(--a)"><div class="top"><div class="av">Y</div><div><h3>Yejun Zhu</h3><div class="tag">SAP Automation Specialist</div></div></div><p class="zh">GL · SAP 自动化 · 数据提取 · 流程优化</p><p class="en">GL · SAP automation · Data extraction · Process optimization</p>
       <div class="case"><p class="zh">做 SAP 自动化、月结报表及数据提取；用 AI 辅助修改 Python/VBA 代码，实现报表整理与邮件发送。</p><p class="en">Works on SAP automation, month-end reports and data extraction; uses AI to refine Python/VBA code for report prep and email sending.</p></div></div>
-    <div class="mem" style="--col:var(--d)"><div class="top"><div class="av">O</div><div><h3>Olivia Zhang</h3><div class="tag">Cross-functional Connector</div></div></div><p class="zh">Treasury · 跨部门沟通 · 需求整合</p><p class="en">Treasury · Cross-team communication · Needs integration</p>
+    <div class="mem" style="--col:var(--c)"><div class="top"><div class="av">O</div><div><h3>Olivia Zhang</h3><div class="tag">Cross-functional Connector</div></div></div><p class="zh">Treasury · 跨部门沟通 · 需求整合</p><p class="en">Treasury · Cross-team communication · Needs integration</p>
       <div class="case"><p class="zh">用 My GPT、Copilot 提取邮件和 Guideline 关键信息，润色英文财务分析。</p><p class="en">Uses My GPT and Copilot to extract key points from emails and guidelines, and polish English financial analysis.</p></div></div>
-    <div class="mem" style="--col:var(--b)"><div class="top"><div class="av">T</div><div><h3>Ticha Zhao</h3><div class="tag">AI Efficiency Explorer</div></div></div><p class="zh">AI 工具实践 · 效率优化 · 自动化探索</p><p class="en">AI tools in practice · Efficiency · Automation exploration</p>
+    <div class="mem" style="--col:var(--c)"><div class="top"><div class="av">T</div><div><h3>Ticha Zhao</h3><div class="tag">AI Efficiency Explorer</div></div></div><p class="zh">ICO · AI 工具实践 · 效率优化 · 自动化探索</p><p class="en">ICO · AI tools in practice · Efficiency · Automation exploration</p>
       <div class="case"><p class="zh">用 Claude Code 开发日常工作小工具，优化 Prompt、文件路径及 Token 使用。</p><p class="en">Builds everyday work tools with Claude Code; tunes prompts, file paths and token usage.</p></div></div>
-    <div class="mem" style="--col:var(--c)"><div class="top"><div class="av">W</div><div><h3>Wen Zhang</h3><div class="tag">Data Visualization Specialist</div></div></div><p class="zh">Cash &amp; Collection · 数据可视化 · Dashboard</p><p class="en">Cash &amp; Collection · Data visualization · Dashboards</p>
+    <div class="mem" style="--col:var(--c)"><div class="top"><div class="av">W</div><div><h3>Wen Zhang</h3><div class="tag">Data Visualization Specialist</div></div></div><p class="zh">C&amp;C · 数据可视化 · Dashboard</p><p class="en">C&amp;C · Data visualization · Dashboards</p>
       <div class="case"><p class="zh">用 AI 制作 AR、Overdue、Collection 数据的 HTML Dashboard。</p><p class="en">Creates HTML dashboards for AR, overdue and collection data with AI.</p></div></div>
-    <div class="mem" style="--col:var(--c)"><div class="top"><div class="av">X</div><div><h3>Xiujuan Liu</h3><div class="tag">Business Application Explorer</div></div></div><p class="zh">业务需求识别 · 财务数据核对 · 应用实践</p><p class="en">Business needs · Finance data reconciliation · Applied practice</p>
+    <div class="mem" style="--col:var(--c)"><div class="top"><div class="av">X</div><div><h3>Xiujuan Liu</h3><div class="tag">Business Application Explorer</div></div></div><p class="zh">Tax · 业务需求识别 · 财务数据核对 · 应用实践</p><p class="en">Tax · Business needs · Finance data reconciliation · Applied practice</p>
       <div class="case"><p class="zh">用 Claude 做 Excel 数据核对、存货损失核对及跨表匹配；参与 Foundry 共享应用搭建。</p><p class="en">Uses Claude for Excel reconciliation, inventory-loss checks and cross-sheet matching; helps build a shared Foundry app.</p></div></div>
-  </div>
-  <div class="legend">
-    <span style="--col:var(--a)"><i></i>AI &amp; Automation</span>
-    <span style="--col:var(--c)"><i></i>Data &amp; Reporting</span>
-    <span style="--col:var(--b)"><i></i>AI Application &amp; Innovation</span>
-    <span style="--col:var(--d)"><i></i>Business Collaboration</span>
   </div>
   <div class="banner"><div class="zh">不同背景　+　互补优势　+　同一个 AI Community</div><div class="en">Different Backgrounds + Complementary Strengths + One AI Community</div></div>
   <p class="hint zh">💡 点击成员卡片可查看 AI 使用案例；颜色为根据分享归纳的能力方向，并非正式职责分工</p>
